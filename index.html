@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+    <title>Selamat Ulang Tahun, Riska Amelia 💖</title>
+    <style>
+      body {
+        font-family: 'Poppins', sans-serif;
+        background: url('https://png.pngtree.com/thumb_back/fw800/background/20230715/pngtree-watercolor-flowers-background-with-romantic-pink-roses-image_3902674.jpg') no-repeat center center / cover;
+        color: #333;
+        margin: 0;
+        padding: 0;
+        overflow-x: hidden;
+        transition: background 0.6s, color 0.6s;
+      }
+
+      body.dark {
+        background: linear-gradient(135deg, #1c1c1c, #2f2f2f);
+        color: #ecf0f1;
+      }
+
+      .container {
+        max-width: 750px;
+        margin: 70px auto;
+        background: rgba(255, 255, 255, 0.95);
+        padding: 50px 35px;
+        border-radius: 25px;
+        text-align: center;
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+        animation: fadeIn 1.8s ease;
+      }
+
+      body.dark .container {
+        background: rgba(44, 62, 80, 0.9);
+      }
+
+      h1 {
+        font-size: 2.6em;
+        color: #e91e63;
+        margin: 10px 0 20px;
+        animation: bounce 1s infinite alternate;
+        text-shadow: 2px 2px 8px rgba(255, 192, 203, 0.7);
+      }
+
+      p {
+        line-height: 1.7;
+        font-size: 1.1em;
+      }
+
+      button {
+        background: #e91e63;
+        color: #fff;
+        border: none;
+        padding: 12px 28px;
+        font-size: 1.1em;
+        border-radius: 40px;
+        margin: 10px;
+        cursor: pointer;
+        transition: 0.3s ease;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+      }
+
+      button:hover {
+        background: #c2185b;
+        transform: scale(1.05);
+      }
+
+      /* ====== GALERI ====== */
+      .gallery {
+        margin: 25px auto;
+        position: relative;
+        width: 100%;
+        max-width: 600px;
+        height: 420px;
+        overflow: hidden;
+        border-radius: 18px;
+        border: 3px solid #fff;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        cursor: pointer;
+      }
+
+      .gallery img {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        opacity: 0;
+        transition: opacity 1s;
+        border-radius: 15px;
+      }
+
+      .gallery img.active {
+        opacity: 1;
+      }
+
+      .countdown {
+        font-size: 1.3em;
+        color: #e91e63;
+        margin: 20px 0;
+        font-weight: 600;
+      }
+
+      .quiz {
+        display: none;
+        margin-top: 20px;
+      }
+
+      .question {
+        font-size: 1.4em;
+        margin: 15px 0;
+      }
+
+      .options button {
+        margin: 6px;
+        padding: 10px 20px;
+      }
+
+      .score {
+        margin-top: 10px;
+        color: #e91e63;
+        font-weight: bold;
+      }
+
+      .video-container {
+        display: none;
+        margin-top: 25px;
+      }
+
+      video {
+        width: 100%;
+        max-width: 560px;
+        border-radius: 15px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+      }
+
+      .hearts {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        overflow: hidden;
+        z-index: 10;
+      }
+
+      .heart {
+        position: absolute;
+        font-size: 2em;
+        animation: float 5s linear infinite;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(40px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes bounce {
+        from {
+          transform: translateY(0);
+        }
+        to {
+          transform: translateY(-10px);
+        }
+      }
+
+      @keyframes float {
+        from {
+          transform: translateY(100vh);
+          opacity: 1;
+        }
+        to {
+          transform: translateY(-10vh);
+          opacity: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <audio
+      src="Rasdinko Karoke Selamat Ulang Tahun - Jamrud.mp3"
+      autoplay
+      loop
+      hidden
+    ></audio>
+
+    <div
+      id="hearts"
+      class="hearts"
+    ></div>
+
+    <div class="container">
+      <button onclick="toggleTheme()">🌙 Ubah Tema</button>
+      <h1>Selamat Ulang Tahun, <span>sayangggkuuuu Riska Amelia</span>! 💖</h1>
+
+      <div
+        id="countdown"
+        class="countdown"
+      >
+        Menghitung waktu...
+      </div>
+
+      <!-- ===== GALERI ===== -->
+      <div
+        class="gallery"
+        id="gallery"
+      >
+        <img
+          src="7.jpg"
+          class="active"
+        />
+        <img src="1.jpg" />
+        <img src="2.jpg" />
+        <img src="3.jpg" />
+        <img src="4.jpg" />
+        <img src="5.jpg" />
+        <img src="6.jpg" />
+        <img src="8.jpg" />
+      </div>
+
+      <p>
+        ✨ Hari ini adalah hari istimewa kamu,
+        <b>sayanggggggggggg</b>! Semoga dunia selalu memberimu alasan untuk tersenyum, dan cinta kita tumbuh semakin hangat setiap harinya 💕
+      </p>
+
+      <button onclick="showMessage()">💌 Lihat Pesan Spesial</button>
+      <p
+        id="message"
+        style="display: none; font-style: italic; color: #ad1457"
+      >
+        Kamu adalah anugerah terindah dalam hidupku. Terima kasih sudah hadir dan membuat segalanya lebih indah 💖
+      </p>
+
+      <button onclick="startQuiz()">🎁 Main Quiz Kenangan</button>
+      <div
+        class="quiz"
+        id="quiz"
+      >
+        <div
+          class="question"
+          id="question"
+        ></div>
+        <div
+          class="options"
+          id="options"
+        ></div>
+        <div class="score">Skor: <span id="score">0</span></div>
+      </div>
+
+      <div
+        class="video-container"
+        id="videoContainer"
+      >
+        <h2>🎬 buat kamuu, sayanggggggggggg 💞</h2>
+        <video controls>
+          <source
+            src="WhatsApp Video 2025-11-06 at 17.51.58_f4960ba0.mp4"
+            type="video/mp4"
+          />
+          Browser kamu tidak mendukung video.
+        </video>
+      </div>
+    </div>
+
+    <!-- ========== JAVASCRIPT ========== -->
+    <script>
+      // ====== TEMA ======
+      function toggleTheme() {
+        document.body.classList.toggle('dark');
+      }
+
+      // ====== PESAN ======
+      function showMessage() {
+        const msg = document.getElementById('message');
+        msg.style.display = 'block';
+        triggerHearts();
+      }
+
+      // ====== COUNTDOWN ======
+      const countdownDate = new Date('December 18, 2025 00:00:00').getTime();
+      const countdownEl = document.getElementById('countdown');
+
+      function updateCountdown() {
+        const now = new Date().getTime();
+        const dist = countdownDate - now;
+        if (dist > 0) {
+          const days = Math.floor(dist / (1000 * 60 * 60 * 24));
+          countdownEl.textContent = `🎂 Ulang tahun dalam ${days} hari lagi 🎉`;
+        } else {
+          countdownEl.textContent = '💖 Hari ini ulang tahunmu, sayanggggggggggg! 🥳';
+        }
+      }
+      setInterval(updateCountdown, 1000);
+
+      // ====== QUIZ ======
+      const questions = [
+        {
+          question: 'Apa warna favoritnya aku?',
+          options: ['Merah', 'Biru', 'Pink', 'Hijau'],
+          answer: 1,
+        },
+        {
+          question: 'Kita pertama kali bertemu di?',
+          options: ['Tempat kerja', 'Kafe', 'Taman', 'Online'],
+          answer: 0,
+        },
+        {
+          question: 'Makanan yang sering kita makan?',
+          options: ['Seblak', 'Sushi', 'Bakso', 'Gorengan'],
+          answer: 0,
+        },
+        {
+          question: 'Sudah berapa lama bersama?',
+          options: ['1 tahun', '2 tahun', '3 tahun', '200 tahun'],
+          answer: 1,
+        },
+      ];
+
+      let currentQ = 0,
+        score = 0;
+
+      function startQuiz() {
+        document.getElementById('quiz').style.display = 'block';
+        score = 0;
+        currentQ = 0;
+        showQuestion();
+      }
+
+      function showQuestion() {
+        const q = questions[currentQ];
+        document.getElementById('question').textContent = q.question;
+        const opts = document.getElementById('options');
+        opts.innerHTML = '';
+        q.options.forEach((opt, i) => {
+          const btn = document.createElement('button');
+          btn.textContent = opt;
+          btn.onclick = () => checkAnswer(i);
+          opts.appendChild(btn);
+        });
+      }
+
+      function checkAnswer(sel) {
+        if (sel === questions[currentQ].answer) score++;
+        currentQ++;
+        document.getElementById('score').textContent = score;
+        if (currentQ < questions.length) showQuestion();
+        else {
+          document.getElementById('question').textContent = score === questions.length ? '💯 Sempurna! Kamu tahu segalanya tentang aku 😘' : '✨ Hebat! Kamu tetap paling spesial di hatiku 🤗';
+          document.getElementById('options').innerHTML = '';
+          triggerHearts();
+          document.getElementById('videoContainer').style.display = 'block';
+          window.scrollTo({
+            top: document.body.scrollHeight,
+            behavior: 'smooth',
+          });
+        }
+      }
+
+      // ====== GALERI ======
+      const photos = document.querySelectorAll('.gallery img');
+      let index = 0;
+
+      function nextPhoto() {
+        photos[index].classList.remove('active');
+        index = (index + 1) % photos.length;
+        photos[index].classList.add('active');
+      }
+
+      // slideshow otomatis
+      setInterval(nextPhoto, 3500);
+
+      // klik gambar untuk ganti manual
+      document.getElementById('gallery').addEventListener('click', nextPhoto);
+
+      // ====== HATI ======
+      function triggerHearts() {
+        const container = document.getElementById('hearts');
+        for (let i = 0; i < 20; i++) {
+          const h = document.createElement('div');
+          h.className = 'heart';
+          h.textContent = '💖';
+          h.style.left = Math.random() * 100 + 'vw';
+          h.style.animationDuration = Math.random() * 3 + 2 + 's';
+          container.appendChild(h);
+          setTimeout(() => h.remove(), 5000);
+        }
+      }
+      setInterval(triggerHearts, 7000);
+
+      // ====== HENTIKAN MUSIK SAAT VIDEO DIPUTAR ======
+      const bgMusic = document.querySelector('audio');
+      const video = document.querySelector('video');
+      video.addEventListener('play', () => bgMusic.pause());
+      video.addEventListener('pause', () => bgMusic.play());
+      video.addEventListener('ended', () => bgMusic.play());
+    </script>
+  </body>
+</html>
